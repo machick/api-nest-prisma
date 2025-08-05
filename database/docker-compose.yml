@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  urban_stories_db:
+    image: postgres:15
+    container_name: urban_stories_db
+    restart: always
+    environment:
+      POSTGRES_DB: urban_stories_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - urban_stories_data:/var/lib/postgresql/data
+
+volumes:
+  urban_stories_data:
